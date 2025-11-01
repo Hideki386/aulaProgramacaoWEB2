@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de voluntários</title>
+    <title>Cadastro de Voluntários</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-        <h1>Cadastro de Voluntários</h1>
-        <button class="menu-toogle" onclick="toggleMenu()">☰</button>
-        <link rel="stylesheet" href="style.css">
         <nav>
+            <div class="logo">💻 Cadastro de Voluntários</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
             <ul id="navmenu">
-                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html">Início</a></li>
                 <li><a href="cadastro.html">Cadastro</a></li>
                 <li><a href="projetos.html">Projetos</a></li>
             </ul>
@@ -21,17 +21,74 @@
     </header>
 
     <main>
-        <Section>
+        <section>
             <h2>Formulário de Cadastro</h2>
 
-            <form>
-                <fieldset></fieldset>
+            <div class="success-message" id="successMessage" style="display:none;">
+                Cadastro realizado com sucesso!
+            </div>
+
+            <form id="volunteerForm" onsubmit="handleSubmit(event)">
+                
+                <fieldset>
+                    <legend>Informações Pessoais</legend>
+
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>       
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idade">Idade *</label>
+                        <input type="number" id="idade" name="idade" min="18" max="70" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>  
+                </fieldset>
+
+                <fieldset>
+                    <legend>Disponibilidade de Dia e Período</legend>
+
+                    <div class="form-group">
+                        <label for="dias">Dias disponíveis *</label>
+                        <select id="dias" name="dias" required>
+                            <option value="">Selecione</option>
+                            <option value="segunda">Segunda-feira</option>
+                            <option value="terca">Terça-feira</option>
+                            <option value="quarta">Quarta-feira</option>
+                            <option value="quinta">Quinta-feira</option>
+                            <option value="sexta">Sexta-feira</option>
+                            <option value="sabado">Sábado</option>
+                            <option value="domingo">Domingo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horario">Horário disponível *</label>
+                        <select id="horario" name="horario" required>
+                            <option value="">Selecione</option>
+                            <option value="manha">Manhã</option>
+                            <option value="tarde">Tarde</option>
+                            <option value="noite">Noite</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-primary">Enviar Cadastro</button>
             </form>
-        </Section>
+        </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 ONG Tecnologia para todos. Todos os direitos reservados.</p> 
+        <p>&copy; 2025 ONG Tecnologia para Todos. Todos os direitos reservados.</p> 
     </footer>
 
     <script src="script.js"></script>
